@@ -1,0 +1,11 @@
+[Settings]
+bPerkLockedBlock = false
+fStaggerDistance = 128.0
+bOnlyShieldBlock = false
+fMinimumBlockLevelNPC = 30.0
+sStaggerPerk = "Skyrim.esm|0x58f68"
+bPerkLockStagger = false
+uDualBlockKey = 47
+sDamagePreventPerk = "Skyrim.esm|0x58f68"
+bNPCTimedBlock = true
+uDualBlockGamepad = 275

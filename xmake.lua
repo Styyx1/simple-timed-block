@@ -6,12 +6,13 @@ end
 
 local clib_path = os.getenv("CLIB_PATH")
 local util_path = os.getenv("ST_UTIL_PATH")
+local clib_util_path = os.getenv("CLIB_UTIL_PATH")
 
-includes(clib_path, util_path)
-local MOD_NAME = {{MOD_NAME}}
-local MOD_VERSION = {{MOD_VERSION}}
-local MOD_DESC = {{MOD_DESC}}
-local MOD_LICENSE = {{MOD_LICENSE}}
+includes(clib_path, util_path, clib_util_path)
+local MOD_NAME = "simple-timed-block"
+local MOD_VERSION = "3.0.0"
+local MOD_DESC = "Simple timed block mechanic"
+local MOD_LICENSE = "proprietary"
 set_project(MOD_NAME)
 set_version(MOD_VERSION)
 set_license(MOD_LICENSE)
@@ -28,13 +29,16 @@ includes("xmake-rules.lua")
 if get_config("skyrim_ae") == nil then
     set_config("skyrim_ae", true)
 end
+set_config("use-hook-utils", true)
+set_config("use-fui", true)
+set_config("rex_toml", true)
 
-{{ADDITIONAL_CONFIGS}}
 
 -- add plugin target
 target(MOD_NAME)
     add_deps("commonlibsse", {public = true})
     add_deps("styyx-util", {public = true})
+    add_deps("clib-util", {public = true})
 
     if has_config("skyrim_ae") then
         set_targetdir("build/AE/skse/plugins")
