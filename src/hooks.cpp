@@ -71,6 +71,12 @@ bool CombatHelper::HasMinimumSkillToTB(RE::Actor* a_actor)
     {
         return false;
     }
+
+    if (!CONF::can_npc_tb.GetValue())
+    {
+        return false;
+    }
+
     auto lvl = a_actor->GetActorValue(RE::ActorValue::kBlock);
     return lvl >= CONF::minimum_npc_block_level.GetValue();
 }

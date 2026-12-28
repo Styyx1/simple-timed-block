@@ -142,7 +142,6 @@ void IGMenu::ShowModifierAtWork()
     FUCK::Text(res.c_str());
 }
 
-
 void RegisterMenu()
 {
     if (FUCK::Connect("simple-timed-block"))
